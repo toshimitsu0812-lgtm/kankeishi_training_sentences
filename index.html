@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>関係詞トレーニング｜瞬間英作文・ディクテーション</title>
+<style>
+:root{--bg:#ffffff;--panel:#ffffff;--panel2:#ffffff;--text:#111111;--muted:#555555;--accent:#f4c542;--line:#d5d5d5;--green:#111111}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+header{padding:22px 5vw 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(22px,3vw,34px);margin:0;font-weight:800;letter-spacing:.02em}
+.sub{color:var(--muted);font-size:14px;margin-top:5px}
+main{max-width:1200px;margin:0 auto;padding:22px 4vw 36px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px}
+.tabs,.controls{display:flex;gap:8px;flex-wrap:wrap}
+button,select{font:inherit;border:2px solid #111111;border-radius:10px;padding:12px 17px;background:#ffffff;color:#111111;cursor:pointer;font-weight:650}
+button:hover{filter:brightness(1.15)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.active{background:#f4c542;color:#111111;border-color:#111111;font-weight:850}
+button.primary{background:#f4c542;color:#111111;border-color:#111111;font-weight:850}
+button:disabled{opacity:.45;cursor:not-allowed}
+select{min-width:130px}
+.card{background:#ffffff;border:2px solid #111111;border-radius:18px;padding:clamp(20px,4vw,42px);min-height:390px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 22px #00000012}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:16px}
+.pill{border:1.5px solid #111111;border-radius:999px;padding:6px 12px;color:#111111}
+.content{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:24px;flex:1;padding:25px 0}
+.prompt-label{font-size:16px;color:#555555;letter-spacing:.08em}
+.prompt{font-size:clamp(30px,5.2vw,58px);line-height:1.45;font-weight:800;max-width:1000px;overflow-wrap:anywhere}
+.answer{font-size:clamp(27px,4.4vw,48px);line-height:1.55;font-weight:800;color:#111111;max-width:1050px}.answer .stress{color:#9a5b00;background:linear-gradient(transparent 62%,#ffe28a 62%);font-weight:950;padding:0 .025em}.stress-note{font-size:15px;color:#555;margin-top:12px;line-height:1.6}.stress-note .sample{color:#9a5b00;font-weight:900;background:linear-gradient(transparent 62%,#ffe28a 62%)}
+.translation{font-size:clamp(23px,3.5vw,38px);line-height:1.55;color:#333333;font-weight:750}
+.hidden{display:none!important}\n#schwaWord{font-size:clamp(38px,6vw,68px);color:#9a5b00;background:linear-gradient(transparent 62%,#ffe28a 62%);display:inline-block;margin:8px auto 18px}#schwaSentence{font-size:clamp(23px,3.4vw,38px);font-weight:750}#schwaAnswer .answer{font-size:clamp(26px,4vw,42px)}
+.timer-wrap{width:min(520px,90%);height:12px;background:#e5e5e5;border-radius:20px;overflow:hidden;margin-top:5px}
+.timer-bar{height:100%;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(1)}
+.timer-number{font-size:clamp(48px,8vw,82px);font-weight:900;font-variant-numeric:tabular-nums;color:#111111}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.actions button{font-size:clamp(17px,2vw,21px);padding:15px 24px;min-width:155px}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;color:var(--muted);font-size:14px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:14px;text-align:center;margin-top:12px}
+@media(max-width:600px){header{padding:18px 18px 14px}main{padding:16px 14px 28px}.card{min-height:430px}.toolbar{align-items:stretch}.tabs button{flex:1}.controls{width:100%}.controls select{flex:1}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>関係詞トレーニング</h1><div class="sub">瞬間英作文 ＋ ディクテーション</div></div>
+ <div class="sub">通常20問＋チャレンジ5問｜関係詞・シュワー音</div>
+</header>
+<main>
+ <div class="toolbar">
+  <div class="tabs">
+   <button id="modeCompose" class="active" onclick="setMode('compose')">通常｜瞬間英作文</button>
+   <button id="modeDict" onclick="setMode('dict')">通常｜ディクテーション</button>
+   <button id="challengeCompose" onclick="setLevelMode('challenge','compose')">チャレンジ｜瞬間英作文</button>
+   <button id="challengeDict" onclick="setLevelMode('challenge','dict')">チャレンジ｜ディクテーション</button>
+   <button id="schwaMode" onclick="setSchwaMode()">シュワー音（/ə/）練習</button>
+  </div>
+  <div class="controls">
+   <select id="category" onchange="applyFilter()" aria-label="出題範囲">
+    <option value="all">全範囲（1〜20）</option>
+    <option value="1">関係代名詞（1〜4）</option>
+    <option value="2">前置詞＋関係代名詞（5〜8）</option>
+    <option value="3">関係副詞（9〜12）</option>
+    <option value="4">Whatever / whoever / whenever（13〜16）</option>
+    <option value="5">no matter ... / ...ever（17〜20）</option>
+   </select>
+   <button class="primary" id="rouletteBtn" onclick="roulettePick()">🎯 ランダム出題</button>
+  </div>
+ </div>
+ <section class="card">
+  <div class="meta"><span id="modeLabel">瞬間英作文</span><span class="pill" id="progress">1 / 20</span></div>
+  <div class="content">
+   <div class="prompt-label" id="promptLabel">次の日本語を英語にしましょう</div>
+   <div class="prompt" id="prompt"></div>
+   <div id="schwaArea" class="hidden" style="width:100%;max-width:1000px">
+    <div class="prompt-label">WORD / PHRASE</div>
+    <div class="prompt" id="schwaWord"></div>
+    <div class="prompt-label" style="margin-top:18px">IN A SENTENCE</div>
+    <div class="translation" id="schwaSentence"></div>
+    <div id="schwaAnswer" class="hidden" style="margin-top:22px">
+     <div class="answer" id="schwaIPA"></div>
+     <div class="stress-note" id="schwaLocation"></div>
+     <div class="translation" id="schwaExplanation"></div>
+    </div>
+   </div>
+   <div id="timerArea" class="hidden">
+    <div class="timer-number" id="timerNumber">10</div>
+    <div class="timer-wrap"><div class="timer-bar" id="timerBar"></div></div>
+   </div>
+   <div id="answerArea" class="hidden">
+    <div class="answer" id="answer"></div>
+    <div class="stress-note">黄色の語を強めに、黒の語を弱めに読んで、英語らしいリズムを意識しましょう。<span class="sample">黄色＝強く読む語</span></div>
+    <div class="translation" id="translation"></div>
+   </div>
+  </div>
+  <div class="actions hidden" id="schwaActions">
+   <button class="primary" onclick="speakSchwa()">音声を聞く</button>
+   <button onclick="revealSchwa()">答え・音のポイント</button>
+  </div>
+  <div class="actions" id="composeActions">
+   <button class="primary" id="timerBtn" onclick="startTimer()">10秒タイマー</button>
+   <button id="showAnswerBtn" onclick="showAnswer()">解答を見る</button>
+  </div>
+  <div class="actions hidden" id="dictActions">
+   <button class="primary" onclick="revealDictation()">本文・日本語訳を見る</button>
+  </div>
+ </section>
+ <div class="bottom">
+  <span id="instruction">日本語を見て英作文。タイマーはボタンを押すとスタートします。</span>
+  <div class="controls">
+   <button onclick="prevQuestion()">← 前へ</button>
+   <button class="primary" onclick="nextQuestion()">次へ →</button>
+  </div>
+ </div>
+ <div class="hint hidden" id="schwaHint">/ə/ は、強勢のない音節や弱く発音される語に現れやすい母音です。口を大きく開けず、力を抜いた短い音を意識します。
+  </div>
+ <div class="hint" id="rouletteHint">「ランダム出題」を押すと、ルーレットのように問題が切り替わり、最後に1問が選ばれます。</div>
+ <div class="hint">※ディクテーションでは番号だけを表示します。先生が英文を読み上げた後、クリックして答えを確認してください。</div>
+</main>
+<script>
+const questions = [
+ {n:1,c:1,ja:"私には英語を話す兄がいます。",en:"I have a brother who speaks English."},
+ {n:2,c:1,ja:"これが彼が作ったケーキです。",en:"This is the cake which he made."},
+ {n:3,c:1,ja:"私は目が青い少女を知っています。",en:"I know a girl whose eyes are blue."},
+ {n:4,c:1,ja:"これが私の欲しかったものです。",en:"This is what I wanted."},
+ {n:5,c:2,ja:"これが私が住んでいる町です。（in）",en:"This is the town in which I live."},
+ {n:6,c:2,ja:"彼が私が一緒に働いている男性です。（with）",en:"He is the man with whom I work."},
+ {n:7,c:2,ja:"これは私が書いたペンです。（with）",en:"This is the pen with which I wrote."},
+ {n:8,c:2,ja:"彼女が私たちが話していた少女です。（about）",en:"She is the girl about whom we talked."},
+ {n:9,c:3,ja:"ここが私が働いている病院です。",en:"This is the hospital where I work."},
+ {n:10,c:3,ja:"私は私たちが初めて会った日を覚えています。",en:"I remember the day when we first met."},
+ {n:11,c:3,ja:"私は彼が怒っている理由を知りません。",en:"I don't know the reason why he is angry."},
+ {n:12,c:3,ja:"そのようにして私は英語を学びました。",en:"That is how I learned English."},
+ {n:13,c:4,ja:"食べたいものは何でも食べていいよ。",en:"You can eat whatever you want."},
+ {n:14,c:4,ja:"最初に終わった人は誰でも帰っていいです。",en:"Whoever finishes first can go home."},
+ {n:15,c:4,ja:"助けが必要なときはいつでも電話してね。",en:"Call me whenever you need help."},
+ {n:16,c:4,ja:"たとえ何をしても、彼は決して諦めません。",en:"Whatever he does, he never gives up."},
+ {n:17,c:5,ja:"たとえ何が起きても、冷静でいてね。",en:"Whatever / No matter what happens, stay calm."},
+ {n:18,c:5,ja:"たとえ誰が来ても、ドアを開けないで。",en:"Whoever / No matter who comes, don't open the door."},
+ {n:19,c:5,ja:"たとえいつ来ても、彼は忙しい。",en:"Whenever / No matter when I come, he is busy."},
+ {n:20,c:5,ja:"たとえどこに住んでいても、私たちは友達だ。",en:"Wherever / No matter where we live, we are friends."}
+];
+const challengeQuestions = [
+ {n:1,ja:"私には学校でとても流暢に英語を話す兄がいます。",en:"I have an older brother who speaks English quite fluently at school."},
+ {n:2,ja:"これは彼が私の誕生日のために作ったケーキです。",en:"This is the cake which he made for my birthday."},
+ {n:3,ja:"私は目が美しい青色をした少女を知っています。",en:"I know a girl whose eyes are a beautiful shade of blue."},
+ {n:4,ja:"ここが私が子どもの頃から住んでいる町です。",en:"This is the town in which I have lived since childhood."},
+ {n:5,ja:"ここが私の母が長年働いている病院です。",en:"This is the hospital where my mother has worked for many years."}
+];
+const schwaQuestions = [
+ {n:1,word:'about',sentence:'I read a book about animals.',ipa:'/əˈbaʊt/',where:'最初の a',explain:'最初の a は強勢がなく /ə/。後ろの bout を中心に、最初は軽く短く始めます。',speak:'about. I read a book about animals.'},
+ {n:2,word:'banana',sentence:'I ate a banana after lunch.',ipa:'/bəˈnænə/',where:'最初の ba と最後の na',explain:'最初と最後の母音が弱い /ə/ になります。真ん中の音節を最もはっきり読みます。',speak:'banana. I ate a banana after lunch.'},
+ {n:3,word:'support',sentence:'Thank you for your support.',ipa:'/səˈpɔːrt/',where:'最初の su',explain:'最初の母音は弱い /ə/。後ろの port に強勢があるため、最初を強く読みすぎないようにします。',speak:'support. Thank you for your support.'},
+ {n:4,word:'problem',sentence:'This problem is difficult.',ipa:'/ˈprɑːbləm/',where:'最後の音節の母音',explain:'強勢のない最後の音節の母音が /ə/ になります。最後を強く読みすぎず、軽く添えます。',speak:'problem. This problem is difficult.'},
+ {n:5,word:'today',sentence:'I have a test today.',ipa:'/təˈdeɪ/',where:'最初の to',explain:'最初の音節は弱い /tə/。強勢は day に置き、最初は短く軽く発音します。',speak:'today. I have a test today.'},
+ {n:6,word:'a book',sentence:'I want a book.',ipa:'/ə bʊk/',where:'a',explain:'a は次の語を特に強調しない限り、弱形 /ə/ になりやすい語です。book の前に軽く添えます。',speak:'a book. I want a book.'},
+ {n:7,word:'to school',sentence:'We walk to school every day.',ipa:'/tə skuːl/',where:'to',explain:'方向を表す to は、文中で弱く /tə/ と発音されることがよくあります。school を目立たせます。',speak:'to school. We walk to school every day.'},
+ {n:8,word:'for you',sentence:'This present is for you.',ipa:'/fər juː/',where:'for',explain:'for は文中で弱くなり、/fər/ のように発音されることがあります。you を伝えたい情報として際立たせます。',speak:'for you. This present is for you.'},
+ {n:9,word:'can do',sentence:'I can do it.',ipa:'/kən duː/',where:'can',explain:'「できる」の can は、強調しない場合に弱形 /kən/ になりやすい語です。否定の can’t や「できる」を強調する can とは区別します。',speak:'can do. I can do it.'},
+ {n:10,word:'and',sentence:'Fish and chips is popular.',ipa:'/ən/（弱形の一例）',where:'and',explain:'and は会話で弱く短くなり、/ən/ などと発音されることがあります。いつも同じ形になるわけではありません。',speak:'and. Fish and chips is popular.'}
+];
+let level='normal', mode='compose', pool=[...questions], index=0, revealed=false, timer=null, interval=null, remaining=10, rouletteTimer=null, isRouletting=false;
+const $=id=>document.getElementById(id);
+function clearTimer(){if(timer)clearTimeout(timer);if(interval)clearInterval(interval);timer=null;interval=null;}
+function stopRoulette(){if(rouletteTimer)clearInterval(rouletteTimer);rouletteTimer=null;isRouletting=false;$('rouletteBtn').disabled=false;}
+function current(){return pool[index];}
+function render(){
+ clearTimer();revealed=false;remaining=10;
+ const q=current();
+ if(mode==='schwa'){
+  $('schwaArea').classList.remove('hidden');$('schwaHint').classList.remove('hidden');$('schwaActions').classList.remove('hidden');$('category').classList.add('hidden');$('rouletteBtn').classList.add('hidden');
+  $('prompt').classList.add('hidden');$('promptLabel').classList.add('hidden');$('answerArea').classList.add('hidden');$('timerArea').classList.add('hidden');$('composeActions').classList.add('hidden');$('dictActions').classList.add('hidden');$('category').classList.add('hidden');$('rouletteBtn').classList.add('hidden');
+  $('schwaWord').textContent=q.word;$('schwaSentence').textContent=q.sentence;$('schwaAnswer').classList.add('hidden');$('schwaIPA').textContent=q.ipa;$('schwaLocation').textContent='シュワーが現れる場所：'+q.where;$('schwaExplanation').textContent=q.explain;
+  $('progress').textContent=`${index+1} / ${pool.length}`;$('modeLabel').textContent='シュワーサウンド練習';$('instruction').textContent='単語・フレーズを聞き、/ə/ が現れる場所を考えてから答えを確認します。';$('rouletteHint').classList.add('hidden');$('schwaMode').classList.add('active');return;
+ }
+ $('schwaArea').classList.add('hidden');$('schwaHint').classList.add('hidden');$('schwaActions').classList.add('hidden');$('category').classList.remove('hidden');$('prompt').classList.remove('hidden');$('promptLabel').classList.remove('hidden');$('rouletteHint').classList.remove('hidden');$('rouletteBtn').classList.remove('hidden');$('schwaMode').classList.remove('active');$('progress').textContent=`${index+1} / ${pool.length}`;
+ $('prompt').textContent=mode==='compose'?q.ja:`${level==='challenge'?'Challenge ': 'No. '}${q.n}`;
+ $('category').classList.toggle('hidden',level==='challenge');
+ $('rouletteHint').textContent=level==='challenge'?'チャレンジ問題は、少し長めの英文５問です。ルーレットで１問選べます。':'「ランダム出題」を押すと、ルーレットのように問題が切り替わり、最後に1問が選ばれます。';
+ $('promptLabel').textContent=mode==='compose'?'次の日本語を英語にしましょう':'先生が英文を読み上げます。番号を確認してください';
+ $('answerArea').classList.add('hidden');$('timerArea').classList.add('hidden');
+ $('timerNumber').textContent='10';$('timerBar').style.transform='scaleX(1)';
+ $('composeActions').classList.toggle('hidden',mode!=='compose');$('dictActions').classList.toggle('hidden',mode!=='dict');
+ $('modeLabel').textContent=(level==='challenge'?'チャレンジ｜':'通常｜')+(mode==='compose'?'瞬間英作文':'ディクテーション');
+ $('instruction').textContent=mode==='compose'?'日本語を見て英作文。タイマーはボタンを押すとスタートします。':'番号だけを見て聞き取り、英文をノートに書きます。';
+ $('showAnswerBtn').disabled=false;$('timerBtn').disabled=false;
+}
+function setSchwaMode(){stopRoulette();level='schwa';mode='schwa';pool=[...schwaQuestions];index=0;updateModeButtons();render();}
+function revealSchwa(){revealed=true;$('schwaAnswer').classList.remove('hidden');}
+function speakSchwa(){const q=current();if(!('speechSynthesis' in window)){alert('このブラウザでは音声読み上げに対応していません。');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(q.speak);u.lang='en-US';u.rate=0.82;const voices=speechSynthesis.getVoices();const v=voices.find(x=>/^en-US$/i.test(x.lang))||voices.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u);}
+function updateModeButtons(){
+ $('modeCompose').classList.toggle('active',level==='normal'&&mode==='compose');
+ $('modeDict').classList.toggle('active',level==='normal'&&mode==='dict');
+ $('challengeCompose').classList.toggle('active',level==='challenge'&&mode==='compose');
+ $('challengeDict').classList.toggle('active',level==='challenge'&&mode==='dict');
+ $('schwaMode').classList.toggle('active',mode==='schwa');
+}
+function setMode(m){stopRoulette();level='normal';mode=m;pool=questions.filter(q=>$('category').value==='all'||q.c===Number($('category').value));index=0;updateModeButtons();render();}
+function setLevelMode(l,m){stopRoulette();level=l;mode=m;pool=l==='challenge'?[...challengeQuestions]:questions.filter(q=>$('category').value==='all'||q.c===Number($('category').value));index=0;updateModeButtons();render();}
+function startTimer(){
+ if(timer||revealed)return;
+ $('timerArea').classList.remove('hidden');$('timerBtn').disabled=true;
+ const start=Date.now();
+ interval=setInterval(()=>{remaining=Math.max(0,10-(Date.now()-start)/1000);$('timerNumber').textContent=Math.ceil(remaining);$('timerBar').style.transform=`scaleX(${remaining/10})`;if(remaining<=0){clearTimer();$('timerNumber').textContent='0';}},100);
+}
+function highlightStress(sentence){
+ const weakWords=new Set(['a','an','the','to','of','in','on','at','for','from','with','about','by','as','and','or','but','who','whom','which','that','whose','where','when','why','how','i','you','he','she','it','we','they','me','him','her','us','them','my','your','his','its','our','their','this','these','those','is','am','are','was','were','be','been','being','do','does','did','can','could','will','would','shall','should','may','might','must','have','has','had']);
+ return sentence.split(/(\s+)/).map(part=>{
+   if(!part.trim())return part;
+   const match=part.match(/^([^A-Za-z']*)([A-Za-z][A-Za-z']*)([^A-Za-z']*)$/);
+   if(!match)return part;
+   const word=match[2].toLowerCase();
+   return weakWords.has(word)?part:`${match[1]}<span class="stress">${match[2]}</span>${match[3]}`;
+ }).join('');
+}
+function showAnswer(){
+ if(revealed)return;clearTimer();revealed=true;
+ const q=current();$('answer').innerHTML=highlightStress(q.en);$('translation').textContent=q.ja;
+ $('answerArea').classList.remove('hidden');$('timerArea').classList.add('hidden');$('showAnswerBtn').disabled=true;
+}
+function revealDictation(){
+ if(revealed)return;revealed=true;const q=current();
+ $('answer').innerHTML=highlightStress(q.en);$('translation').textContent=q.ja;
+ $('answerArea').classList.remove('hidden');
+}
+function nextQuestion(){if(index<pool.length-1){index++;render();}else{index=0;render();}}
+function prevQuestion(){if(index>0){index--;render();}}
+function applyFilter(){
+ if(level==='challenge')return;
+ const c=$('category').value;pool=questions.filter(q=>c==='all'||q.c===Number(c));index=0;render();
+}
+function roulettePick(){
+ if(mode==='schwa')return;
+ if(isRouletting || pool.length===0)return;
+ clearTimer();revealed=false;isRouletting=true;$('rouletteBtn').disabled=true;
+ $('answerArea').classList.add('hidden');$('timerArea').classList.add('hidden');
+ $('promptLabel').textContent='ルーレット抽選中…';
+ $('rouletteHint').textContent='どの問題が選ばれるか注目！';
+ let ticks=0;
+ const totalTicks=24+Math.floor(Math.random()*8);
+ let lastIndex=index;
+ rouletteTimer=setInterval(()=>{
+   let candidate=Math.floor(Math.random()*pool.length);
+   if(pool.length>1 && candidate===lastIndex)candidate=(candidate+1)%pool.length;
+   index=candidate;lastIndex=candidate;
+   const q=current();
+   $('prompt').textContent=mode==='compose'?q.ja:`${level==='challenge'?'Challenge ':'No. '}${q.n}`;
+   $('progress').textContent='抽選中';
+   $('prompt').classList.remove('roulette-stop');
+   ticks++;
+   if(ticks>=totalTicks){
+     stopRoulette();
+     render();
+     $('prompt').classList.add('roulette-stop');
+     $('rouletteHint').textContent=`${level==='challenge'?'Challenge ':'No. '}${current().n} が選ばれました！`;
+     $('progress').textContent=`${index+1} / ${pool.length}`;
+     if(mode==='compose')$('promptLabel').textContent='この日本語を英語にしましょう';
+     else $('promptLabel').textContent='先生が英文を読み上げます。番号を確認してください';
+   }
+ }, 65 + Math.max(0,ticks-12)*13);
+}
+updateModeButtons();
+render();
+</script>
+</body>
+</html>
